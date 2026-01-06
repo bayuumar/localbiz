@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LocaBiz Lite - Location Analyzer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>LocaBiz Lite - Location Analyzer</h1>
+            <div class="progress-bar">
+                <div class="progress">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <div class="steps">
+                    <span class="step active" data-step="1">1</span>
+                    <span class="step" data-step="2">2</span>
+                    <span class="step" data-step="3">3</span>
+                    <span class="step" data-step="4">4</span>
+                    <span class="step" data-step="5">5</span>
+                </div>
+            </div>
+        </header>
+
+        <main>
+            <!-- Step 1: Basic Location -->
+            <div class="step-content active" id="step1">
+                <h2>Step 1: Basic Location</h2>
+                <form id="form-step1">
+                    <div class="form-group">
+                        <label for="projectName">Project Name:</label>
+                        <input type="text" id="projectName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="businessType">Business Type:</label>
+                        <select id="businessType" required>
+                            <option value="">Select Type</option>
+                            <option value="food_beverage">Food & Beverage</option>
+                            <option value="coffee_shop">Coffee Shop</option>
+                            <option value="warung">Warung</option>
+                            <option value="boutique">Boutique</option>
+                            <option value="toko_elektronik">Electronic Store</option>
+                            <option value="jasa_edukasi">Education Service</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Coordinates:</label>
+                        <input type="number" id="lat" placeholder="Latitude" step="any">
+                        <input type="number" id="lon" placeholder="Longitude" step="any">
+                        <p>Or select on map (placeholder)</p>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Step 2: Competitors -->
+            <div class="step-content" id="step2">
+                <h2>Step 2: Competitors (within 1km)</h2>
+                <div id="competitors-list">
+                    <!-- Dynamic competitors will be added here -->
+                </div>
+                <button type="button" id="add-competitor">+ Add Competitor</button>
+            </div>
+
+            <!-- Step 3: Facilities -->
+            <div class="step-content" id="step3">
+                <h2>Step 3: Nearby Facilities</h2>
+                <form id="form-step3">
+                    <div class="form-group">
+                        <label for="schools">Number of Schools:</label>
+                        <input type="number" id="schools" min="0">
+                    </div>
+                    <div class="form-group">
+                        <label for="mallDistance">Distance to Mall (m):</label>
+                        <input type="number" id="mallDistance" min="0">
+                    </div>
+                    <div class="form-group">
+                        <label for="hospitalDistance">Distance to Hospital (m):</label>
+                        <input type="number" id="hospitalDistance" min="0">
+                    </div>
+                    <div class="form-group">
+                        <label for="transportDistance">Distance to Transport (m):</label>
+                        <input type="number" id="transportDistance" min="0">
+                    </div>
+                    <div class="form-group">
+                        <label for="offices">Number of Offices:</label>
+                        <input type="number" id="offices" min="0">
+                    </div>
+                </form>
+            </div>
+
+            <!-- Step 4: Location Characteristics -->
+            <div class="step-content" id="step4">
+                <h2>Step 4: Location Characteristics</h2>
+                <form id="form-step4">
+                    <div class="form-group">
+                        <label for="roadType">Road Type:</label>
+                        <select id="roadType">
+                            <option value="gang_sempit">Gang Sempit</option>
+                            <option value="jalan_lokal">Jalan Lokal</option>
+                            <option value="jalan_utama">Jalan Utama</option>
+                            <option value="jalan_protol">Jalan Protol</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="roadWidth">Road Width:</label>
+                        <select id="roadWidth">
+                            <option value="3m">3m</option>
+                            <option value="3-5m">3-5m</option>
+                            <option value="5-10m">5-10m</option>
+                            <option value=">10m">>10m</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="traffic">Traffic Condition:</label>
+                        <select id="traffic">
+                            <option value="sepi">Sepi</option>
+                            <option value="normal">Normal</option>
+                            <option value="ramai">Ramai</option>
+                            <option value="macet">Macet</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="busyHours">Busy Hours:</label>
+                        <select id="busyHours">
+                            <option value="pagi">Pagi</option>
+                            <option value="siang">Siang</option>
+                            <option value="sore">Sore</option>
+                            <option value="malam">Malam</option>
+                            <option value="24jam">24 Jam</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="parking">Parking:</label>
+                        <select id="parking">
+                            <option value="tidak_ada">Tidak Ada</option>
+                            <option value="terbatas">Terbatas</option>
+                            <option value="luas">Luas</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="visibility">Visibility:</label>
+                        <select id="visibility">
+                            <option value="buruk">Buruk</option>
+                            <option value="cukup">Cukup</option>
+                            <option value="baik">Baik</option>
+                            <option value="sangat_baik">Sangat Baik</option>
+                        </select>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Step 5: Demographics -->
+            <div class="step-content" id="step5">
+                <h2>Step 5: Demographics</h2>
+                <form id="form-step5">
+                    <div class="form-group">
+                        <label for="dominantAge">Dominant Age:</label>
+                        <select id="dominantAge">
+                            <option value="anak">Anak</option>
+                            <option value="remaja">Remaja</option>
+                            <option value="dewasa">Dewasa</option>
+                            <option value="lansia">Lansia</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="purchasingPower">Purchasing Power:</label>
+                        <select id="purchasingPower">
+                            <option value="rendah">Rendah</option>
+                            <option value="menengah">Menengah</option>
+                            <option value="tinggi">Tinggi</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="density">Density:</label>
+                        <select id="density">
+                            <option value="pedesaan">Pedesaan</option>
+                            <option value="suburban">Suburban</option>
+                            <option value="urban">Urban</option>
+                            <option value="pusat_kota">Pusat Kota</option>
+                        </select>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Results -->
+            <div class="step-content" id="results">
+                <h2>Analysis Results</h2>
+                <div class="score-display">
+                    <div class="total-score">
+                        <h3>Total Score: <span id="totalScore">0</span>/100</h3>
+                        <div class="score-bar">
+                            <div class="score-fill" id="scoreFill"></div>
+                        </div>
+                    </div>
+                    <div class="recommendation" id="recommendation"></div>
+                </div>
+                <div class="breakdown">
+                    <h3>Score Breakdown</h3>
+                    <div class="chart-container">
+                        <canvas id="scoreChart"></canvas>
+                    </div>
+                    <div class="score-item">
+                        <span>Competition:</span>
+                        <span id="competitionScore">0</span>
+                    </div>
+                    <div class="score-item">
+                        <span>Facilities:</span>
+                        <span id="facilitiesScore">0</span>
+                    </div>
+                    <div class="score-item">
+                        <span>Traffic:</span>
+                        <span id="trafficScore">0</span>
+                    </div>
+                    <div class="score-item">
+                        <span>Visibility:</span>
+                        <span id="visibilityScore">0</span>
+                    </div>
+                    <div class="score-item">
+                        <span>Demographics:</span>
+                        <span id="demographicsScore">0</span>
+                    </div>
+                </div>
+                <div class="actions">
+                    <button id="saveProject">Save Project</button>
+                    <button id="exportReport">Export Report</button>
+                    <button id="newAnalysis">New Analysis</button>
+                </div>
+            </div>
+        </main>
+
+        <nav class="navigation">
+            <button id="prevBtn" disabled>Previous</button>
+            <button id="nextBtn">Next</button>
+        </nav>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
